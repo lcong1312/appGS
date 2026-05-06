@@ -1,0 +1,94 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools"
+  package="com.vime.giamsat">
+
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+  <uses-permission android:name="com.sunmi.device.PERMISSION" />
+<uses-permission android:name="android.permission.BLUETOOTH" />
+<uses-permission android:name="android.permission.BIND_PRINT_SERVICE" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+<uses-permission android:name="android.permission.NFC" />
+  
+  <!-- Camera features for react-native-vision-camera -->
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+  <uses-feature android:name="android.hardware.nfc" android:required="false" />
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.DIAL" />
+    </intent>
+    <intent>
+      <action android:name="android.media.action.IMAGE_CAPTURE" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.GET_CONTENT" />
+      <data android:mimeType="image/*" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.PICK" />
+      <data android:mimeType="image/*" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.CHOOSER" />
+    </intent>
+  </queries>
+
+  <application
+    android:name=".MainApplication"
+    android:label="@string/app_name"
+    android:icon="@mipmap/ic_launcher"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:allowBackup="false"
+    android:theme="@style/AppTheme"
+    android:usesCleartextTraffic="true"
+    android:requestLegacyExternalStorage="true">
+    <activity
+      android:launchMode="singleTop"
+      android:name=".MainActivity"
+      android:label="@string/app_name"
+      android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+      android:windowSoftInputMode="adjustResize"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+      </intent-filter>
+    </activity>
+    <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" android:exported="true" />
+    <receiver
+      android:name="com.sunmi.innerprinter.PrinterReceiver"
+      android:enabled="true"
+      android:exported="true"
+      tools:node="replace">
+      <intent-filter android:priority="1000">
+        <action android:name="woyou.aidlservice.jiuv5.OUT_OF_PAPER_ACTION" />
+        <action android:name="woyou.aidlservice.jiuv5.ERROR_ACTION" />
+        <action android:name="woyou.aidlservice.jiuv5.NORMAL_ACTION" />
+        <action android:name="woyou.aidlservice.jiuv5.COVER_OPEN_ACTION" />
+        <action android:name="woyou.aidlservice.jiuv5.COVER_ERROR_ACTION" />
+        <action android:name="woyou.aidlservice.jiuv5.KNIFE_ERROR_ACTION_1" />
+        <action android:name="woyou.aidlservice.jiuv5.KNIFE_ERROR_ACTION_2" />
+        <action android:name="woyou.aidlservice.jiuv5.OVER_HEATING_ACITON" />
+        <action android:name="woyou.aidlservice.jiuv5.FIRMWARE_UPDATING_ACITON" />
+      </intent-filter>
+    </receiver>
+    
+    <!-- Firebase Messaging (v18+) - No need to declare services manually -->
+    <meta-data
+      android:name="com.google.firebase.messaging.default_notification_channel_id"
+      android:value="@string/default_notification_channel_id"
+      tools:replace="android:value" />
+  </application>
+
+</manifest>

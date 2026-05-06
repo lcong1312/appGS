@@ -1,0 +1,26 @@
+diff --git a/node_modules/react-native-picker/android/build.gradle b/node_modules/react-native-picker/android/build.gradle
+index 8c8c2de..f4a7a5c 100644
+--- a/node_modules/react-native-picker/android/build.gradle
++++ b/node_modules/react-native-picker/android/build.gradle
+@@ -21,6 +21,6 @@ android {
+ }
+ 
+ dependencies {
+-    compile fileTree(include: ['*.jar'], dir: 'libs')
+-    compile 'com.facebook.react:react-native:+'
++    implementation fileTree(include: ['*.jar'], dir: 'libs')
++    implementation 'com.facebook.react:react-native:+'
+ }
+diff --git a/node_modules/react-native-picker/android/src/main/java/com/beefe/picker/PickerViewModule.java b/node_modules/react-native-picker/android/src/main/java/com/beefe/picker/PickerViewModule.java
+index e8f6ed9..d6c0e9f 100644
+--- a/node_modules/react-native-picker/android/src/main/java/com/beefe/picker/PickerViewModule.java
++++ b/node_modules/react-native-picker/android/src/main/java/com/beefe/picker/PickerViewModule.java
+@@ -7,7 +7,7 @@ import android.app.Dialog;
+ import android.graphics.Color;
+ import android.graphics.PixelFormat;
+ import android.graphics.Typeface;
+-import android.support.annotation.Nullable;
++import androidx.annotation.Nullable;
+ import android.text.TextUtils;
+ import android.view.Gravity;
+ import android.view.View;

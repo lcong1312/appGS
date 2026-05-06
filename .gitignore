@@ -1,0 +1,78 @@
+# macOS hệ thống
+.DS_Store
+
+# Windows hệ thống
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Android
+android/.gradle/
+android/app/build/
+android/build/
+*.keystore
+*.jks
+
+# iOS
+ios/Pods/
+ios/build/
+ios/DerivedData/
+*.xcworkspace
+*.xcuserstate
+*.xcodeproj/*
+!ios/*.xcodeproj/project.pbxproj
+!ios/*.xcodeproj/xcshareddata/
+ios/*.xcodeproj/xcuserdata/
+*.pbxuser
+
+# Node modules
+node_modules/
+
+# Yarn và npm log
+yarn.lock
+package-lock.json
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Babel cache
+.babelrc
+.babel-cache/
+.cache/
+
+# Watchman
+.watchmanconfig
+
+# Metro bundler
+.expo/
+.expo-shared/
+*.expo
+*.packager
+*.bundle
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# VSCode settings
+.vscode/
+
+# JetBrains / IntelliJ / WebStorm
+.idea/
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Fastlane (nếu dùng)
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+
+# Misc
+*.tmp
+*.swp
+*.bak

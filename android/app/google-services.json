@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "231862263092",
+    "firebase_url": "https://vimehome-325b4.firebaseio.com",
+    "project_id": "vimehome-325b4",
+    "storage_bucket": "vimehome-325b4.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:231862263092:android:1040e96713f73a8df51961",
+        "android_client_info": {
+          "package_name": "com.vime.giamsat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "231862263092-jath99gn7prbsmg23qolj2gmtlt0c8jd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgWDDm_2c4ZyRn6R2db-bXbbBKMegePlg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "231862263092-jath99gn7prbsmg23qolj2gmtlt0c8jd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

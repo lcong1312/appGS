@@ -1,0 +1,24 @@
+diff --git a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStack.kt b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStack.kt
+index 34aed79..78ba95c 100644
+--- a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStack.kt
++++ b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStack.kt
+@@ -297,7 +297,9 @@ class ScreenStack(context: Context?) : ScreenContainer<ScreenStackFragment>(cont
+     }
+ 
+     private fun performDraw(op: DrawingOp) {
+-        super.drawChild(op.canvas, op.child, op.drawingTime)
++        val canvas = op.canvas ?: return
++        val child = op.child ?: return
++        super.drawChild(canvas, child, op.drawingTime)
+     }
+ 
+     private fun obtainDrawingOp(): DrawingOp =
+@@ -308,7 +310,7 @@ class ScreenStack(context: Context?) : ScreenContainer<ScreenStackFragment>(cont
+         var child: View? = null
+         var drawingTime: Long = 0
+ 
+-        operator fun set(canvas: Canvas?, child: View?, drawingTime: Long): DrawingOp {
++        operator fun set(canvas: Canvas, child: View, drawingTime: Long): DrawingOp {
+             this.canvas = canvas
+             this.child = child
+             this.drawingTime = drawingTime

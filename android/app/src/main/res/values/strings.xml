@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Giám sát</string>
+    <string name="default_notification_channel_id">TRANANH_HOME</string>
+</resources>

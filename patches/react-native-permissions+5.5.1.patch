@@ -1,0 +1,12 @@
+diff --git a/node_modules/react-native-permissions/android/src/main/java/com/zoontek/rnpermissions/RNPermissionsPackage.kt b/node_modules/react-native-permissions/android/src/main/java/com/zoontek/rnpermissions/RNPermissionsPackage.kt
+index 07ebbd2..07a5534 100644
+--- a/node_modules/react-native-permissions/android/src/main/java/com/zoontek/rnpermissions/RNPermissionsPackage.kt
++++ b/node_modules/react-native-permissions/android/src/main/java/com/zoontek/rnpermissions/RNPermissionsPackage.kt
+@@ -25,6 +25,7 @@ class RNPermissionsPackage : TurboReactPackage() {
+         false,
+         true,
+         false,
++        false,
+         isTurboModule
+       )
+ 

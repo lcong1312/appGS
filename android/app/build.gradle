@@ -1,0 +1,197 @@
+// android/app/build.gradle
+
+apply plugin: "com.android.application"
+
+project.ext.react = [
+  entryFile : "index.js",
+  enableHermes: true,
+  bundleInDebug: false
+]
+def enableHermes = project.ext.react.get("enableHermes", true)
+ext {
+  hermesEnabled = enableHermes
+}
+
+def RN_VERSION = "0.71.14"
+
+// Giữ react.gradle (RN 0.71)
+apply from: "../../node_modules/react-native/react.gradle"
+
+def enableSeparateBuildPerCPUArchitecture = false // Nếu true, tạo APK riêng cho mỗi ABI (arm64-v8a, armeabi-v7a, x86, x86_64)
+def enableProguardInReleaseBuilds = true
+
+android {
+  namespace "com.vime.giamsat"
+
+  compileSdkVersion rootProject.ext.compileSdkVersion
+  ndkVersion rootProject.ext.ndkVersion
+  buildFeatures { prefab true }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
+  defaultConfig {
+  applicationId "com.vime.giamsat"
+    minSdkVersion rootProject.ext.minSdkVersion
+    targetSdkVersion rootProject.ext.targetSdkVersion
+    multiDexEnabled true
+    versionCode 2
+    versionName "1.2.0"
+  }
+
+  splits {
+    abi {
+      reset()
+      enable enableSeparateBuildPerCPUArchitecture
+      universalApk false
+      include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
+    }
+  }
+
+  signingConfigs {
+    debug {
+      storeFile file('debug.keystore')
+      storePassword 'android'
+      keyAlias 'androiddebugkey'
+      keyPassword 'android'
+    }
+    release {
+      if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+        storeFile file(MYAPP_UPLOAD_STORE_FILE)
+        storePassword MYAPP_UPLOAD_STORE_PASSWORD
+        keyAlias MYAPP_UPLOAD_KEY_ALIAS
+        keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+      }
+    }
+  }
+
+  buildTypes {
+    debug { signingConfig signingConfigs.debug }
+    release {
+      signingConfig signingConfigs.release
+      minifyEnabled enableProguardInReleaseBuilds
+      shrinkResources enableProguardInReleaseBuilds
+      proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+    }
+  }
+
+  packagingOptions {
+    // Hermes không cần libjsc.*; các pickFirst libc++ giữ lại an toàn
+    pickFirst 'lib/x86/libc++_shared.so'
+    pickFirst 'lib/arm64-v8a/libc++_shared.so'
+    pickFirst 'lib/x86_64/libc++_shared.so'
+    pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+  }
+}
+
+dependencies {
+  implementation 'com.google.firebase:firebase-messaging'
+  implementation "com.facebook.react:react-android:${RN_VERSION}"
+  implementation fileTree(dir: "libs", include: ["*.jar"])
+  // pdfiumandroid pin về bản tương thích
+
+  // Multidex
+  def multidex_version = "2.0.1"
+  implementation "androidx.multidex:multidex:$multidex_version"
+
+  // AndroidX phổ biến
+  implementation 'androidx.appcompat:appcompat:1.6.1'
+  implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+  // ExoPlayer (RTSP)
+
+  // Hermes/JSC (chỉ chọn 1 nhánh)
+  if (enableHermes) {
+    implementation "com.facebook.react:hermes-android:${RN_VERSION}"
+  } else {
+    def jscFlavor = 'org.webkit:android-jsc:+'
+    implementation jscFlavor
+  }
+
+  // WorkManager (nếu cần)
+  def work_version = "2.7.1"
+  implementation "androidx.work:work-runtime:$work_version"
+  implementation "androidx.work:work-runtime-ktx:$work_version"
+
+  // Soloader
+  implementation "com.facebook.soloader:soloader:0.10.4"
+}
+
+// Thay task compile -> runtimeClasspath (Gradle 7+)
+tasks.register("copyDownloadableDepsToLibs", Copy) {
+  from configurations.runtimeClasspath
+  into 'libs'
+}
+
+// Autolinking
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle");
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
+applyNativeModulesAppBuildGradle(project)
+
+// Google services (nếu dùng Firebase)
+apply plugin: 'com.google.gms.google-services'
+
+afterEvaluate {
+  // Bảo vệ: luôn tạo sẵn folder bundle/sourcemap trước khi Metro ghi file (tránh ENOENT trên Windows)
+  def ensureReactBundleDirs = tasks.register("ensureReactBundleDirs") {
+    doLast {
+      [
+        "$buildDir/generated/assets/react/debug",
+        "$buildDir/generated/assets/react/release",
+        "$buildDir/generated/res/react/debug",
+        "$buildDir/generated/res/react/release",
+        "$buildDir/intermediates/sourcemaps/react/debug",
+        "$buildDir/intermediates/sourcemaps/react/release"
+      ].each { file(it).mkdirs() }
+    }
+  }
+
+  tasks.matching { it.name.startsWith("pre") && it.name.endsWith("Build") }.configureEach {
+    it.dependsOn(ensureReactBundleDirs)
+  }
+
+  tasks.matching { it.name.startsWith("bundle") && it.name.endsWith("JsAndAssets") }.configureEach { task ->
+    task.dependsOn(ensureReactBundleDirs)
+    task.doFirst {
+      file("$buildDir/intermediates/sourcemaps/react/debug").mkdirs()
+      file("$buildDir/intermediates/sourcemaps/react/release").mkdirs()
+      file("$buildDir/generated/assets/react/debug").mkdirs()
+      file("$buildDir/generated/assets/react/release").mkdirs()
+      file("$buildDir/generated/res/react/debug").mkdirs()
+      file("$buildDir/generated/res/react/release").mkdirs()
+    }
+  }
+
+  // Đảm bảo chắc chắn hơn: ép các task bundle cụ thể phụ thuộc vào ensureReactBundleDirs (tránh bị bỏ qua khi chỉ gọi bundleDebugJsAndAssets)
+  tasks.matching { it.name == "bundleDebugJsAndAssets" }.configureEach {
+    dependsOn(ensureReactBundleDirs)
+    doFirst {
+      file("$buildDir/generated/assets/react/debug").mkdirs()
+      file("$buildDir/generated/res/react/debug").mkdirs()
+      file("$buildDir/intermediates/sourcemaps/react/debug").mkdirs()
+    }
+  }
+  tasks.matching { it.name == "bundleReleaseJsAndAssets" }.configureEach {
+    dependsOn(ensureReactBundleDirs)
+    doFirst {
+      file("$buildDir/generated/assets/react/release").mkdirs()
+      file("$buildDir/generated/res/react/release").mkdirs()
+      file("$buildDir/intermediates/sourcemaps/react/release").mkdirs()
+    }
+  }
+
+  // Phòng trường hợp Gradle bỏ sót dependency, tạo thư mục ngay khi task graph sẵn sàng
+  gradle.taskGraph.whenReady { graph ->
+    if (graph.hasTask(":app:bundleDebugJsAndAssets") || graph.hasTask(":app:bundleReleaseJsAndAssets")) {
+      [
+        "$buildDir/generated/assets/react/debug",
+        "$buildDir/generated/assets/react/release",
+        "$buildDir/generated/res/react/debug",
+        "$buildDir/generated/res/react/release",
+        "$buildDir/intermediates/sourcemaps/react/debug",
+        "$buildDir/intermediates/sourcemaps/react/release"
+      ].each { file(it).mkdirs() }
+    }
+  }
+}

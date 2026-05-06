@@ -1,0 +1,46 @@
+diff --git a/node_modules/react-navigation-tabs/lib/commonjs/utils/withDimensions.js b/node_modules/react-navigation-tabs/lib/commonjs/utils/withDimensions.js
+index 1841ed8..cacdeaa 100644
+--- a/node_modules/react-navigation-tabs/lib/commonjs/utils/withDimensions.js
++++ b/node_modules/react-navigation-tabs/lib/commonjs/utils/withDimensions.js
+@@ -71,11 +71,15 @@ function withDimensions(WrappedComponent) {
+     }
+ 
+     componentDidMount() {
+-      _reactNative.Dimensions.addEventListener('change', this.handleOrientationChange);
++      this._dimensionListener = _reactNative.Dimensions.addEventListener('change', this.handleOrientationChange);
+     }
+ 
+     componentWillUnmount() {
+-      _reactNative.Dimensions.removeEventListener('change', this.handleOrientationChange);
++      if (this._dimensionListener && this._dimensionListener.remove) {
++        this._dimensionListener.remove();
++      } else if (_reactNative.Dimensions.removeEventListener) {
++        _reactNative.Dimensions.removeEventListener('change', this.handleOrientationChange);
++      }
+     }
+ 
+     render() {
+diff --git a/node_modules/react-navigation-tabs/lib/module/utils/withDimensions.js b/node_modules/react-navigation-tabs/lib/module/utils/withDimensions.js
+index 50bb8e7..c269925 100644
+--- a/node_modules/react-navigation-tabs/lib/module/utils/withDimensions.js
++++ b/node_modules/react-navigation-tabs/lib/module/utils/withDimensions.js
+@@ -49,12 +49,16 @@ export default function withDimensions(WrappedComponent) {
+       };
+     }
+ 
+-    componentDidMount() {
+-      Dimensions.addEventListener('change', this.handleOrientationChange);
++  componentDidMount() {
++      this._dimensionListener = Dimensions.addEventListener('change', this.handleOrientationChange);
+     }
+ 
+     componentWillUnmount() {
+-      Dimensions.removeEventListener('change', this.handleOrientationChange);
++      if (this._dimensionListener && this._dimensionListener.remove) {
++        this._dimensionListener.remove();
++      } else if (Dimensions.removeEventListener) {
++        Dimensions.removeEventListener('change', this.handleOrientationChange);
++      }
+     }
+ 
+     render() {
